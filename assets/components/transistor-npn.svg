@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" width="120" height="120">
+  <!-- BJT, NPN: the emitter arrow points out -->
+  <!-- Base: lead and bar -->
+  <path d="M -20 0 L 0 0" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 -10 L 0 10" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Collector and emitter -->
+  <path d="M 0 -6 L 20 -16 L 20 -20" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 0 6 L 20 16 L 20 20" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 14 13 L 8.41 13 L 10.646 8.528 Z" fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="round"/>
+</svg>

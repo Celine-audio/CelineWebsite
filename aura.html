@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AURA 2 — spectrum-matching EQ</title>
+<meta name="description" content="AURA 2 learns the spectrum of your signal and of a reference, and builds the EQ curve between them. Free and open source. VST3, AU, CLAP and LV2.">
+<meta name="theme-color" content="#0f0f0f">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="AURA 2 — learn a sound, then match it">
+<meta property="og:description" content="A spectrum-matching EQ from Céline Audio. Free and open source.">
+<meta property="og:image" content="https://celine-audio.github.io/CelineWebsite/assets/aura/interface.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page-aura">
+
+<a class="skip" href="#main">Skip to content</a>
+
+
+<!-- ═══════════════════════════════════════════════════════════ header ══ -->
+
+<header class="site-header">
+  <div class="wrap header-inner">
+
+    <a class="brand" href="index.html" aria-label="Céline Audio, home">
+      <img src="assets/logo.svg" alt="Céline">
+    </a>
+
+    <nav class="nav" aria-label="Plugins">
+      <a href="index.html">DESIGNER</a>
+      <a href="aura.html" aria-current="page">AURA</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="phonics.html">PHONICS</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-sm" href="https://github.com/Celine-audio/AURA">
+        <svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav-mobile" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Plugins, mobile">
+    <span class="nav-label">Plugins</span>
+    <a href="index.html">DESIGNER</a>
+    <a href="aura.html" aria-current="page">AURA</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="phonics.html">PHONICS</a>
+    <a class="nav-break" href="#download">Download</a>
+    <a href="https://github.com/Celine-audio/AURA">GitHub ↗</a>
+  </nav>
+</header>
+
+
+<main id="main">
+
+<!-- ═════════════════════════════════════════════════════════════ hero ══ -->
+
+<section class="hero">
+  <div class="wrap hero-inner">
+
+    <a class="release" href="#new"><b>v2.0</b> Redesigned interface, running window, and stereo IR export</a>
+
+    <h1 class="product-title">AURA 2</h1>
+
+    <p class="hero-sub">
+      An <em>adaptive</em> spectrum-matching EQ.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#download">Download for free</a>
+      <a class="btn" href="https://github.com/Celine-audio/AURA">View the source</a>
+    </div>
+
+    <p class="formats">VST3 · AU · CLAP · LV2 <span class="sep" aria-hidden="true">|</span> macOS · Windows · Linux</p>
+
+    <figure class="window">
+      <img src="assets/aura/interface.gif" width="1200" height="600"
+           alt="AURA 2 learning the current and reference spectra, deriving the correction curve, and sweeping amount and band limits.">
+    </figure>
+
+  </div>
+</section>
+
+
+<!-- ═════════════════════════════════════════════════════ how it works ══ -->
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="how">
+      <div>
+        <p class="kicker">How it works</p>
+        <h2 class="section-title">Learn both, then match.</h2>
+      </div>
+
+      <!-- Each name wears the colour of the curve it draws below. -->
+      <dl class="specs">
+        <div><dt class="is-current">Current</dt><dd>Press Learn and play the track you want to change.</dd></div>
+        <div><dt class="is-reference">Reference</dt><dd>Learn the sound you are aiming for, live or from an audio file.</dd></div>
+        <div><dt>Match</dt><dd>Preview the correction, then apply it live or export it as an impulse response.</dd></div>
+      </dl>
+    </div>
+
+    <figure class="figure">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Two averaged spectra, the current signal in blue and the reference in red, and below them the violet correction: a boost wherever the reference has more.">
+        <path class="plot-grid" d="M194 20 V262 M414 20 V262 M634 20 V262 M40 60 H700 M40 110 H700 M40 160 H700"/>
+        <path class="plot-zero" d="M40 228 H700"/>
+        <path class="curve-area" d="M40 222 C120 234, 170 238, 220 236 S380 222, 480 213 S600 200, 700 210 V228 H40 Z"/>
+        <path class="curve c-current"    d="M40 120 C120 90, 200 80, 300 95 S480 110, 560 140 S660 170, 700 172"/>
+        <path class="curve c-reference"  d="M40 110 C120 100, 200 95, 300 90 S480 85, 560 100 S660 130, 700 140"/>
+        <path class="curve c-correction" d="M40 222 C120 234, 170 238, 220 236 S380 222, 480 213 S600 200, 700 210"/>
+        <text x="46" y="246">0 dB</text>
+        <text x="194" y="290" text-anchor="middle">100 Hz</text>
+        <text x="414" y="290" text-anchor="middle">1 kHz</text>
+        <text x="634" y="290" text-anchor="middle">10 kHz</text>
+      </svg>
+      <ul class="legend">
+        <li class="c-current">Current</li>
+        <li class="c-reference">Reference</li>
+        <li class="c-correction">Correction</li>
+        <li class="note">It matches the shape of the spectrum, not the loudness.</li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+
+<!-- ═════════════════════════════════════════════════════════ controls ══ -->
+
+<section class="section" id="controls">
+  <div class="wrap">
+    <p class="kicker">Controls</p>
+    <h2 class="section-title">Decide how far the match goes.</h2>
+
+    <dl class="specs">
+      <div><dt>Amount</dt><dd>−100 % to +100 %. Negative pushes away from the reference.</dd></div>
+      <div><dt>Smoothing</dt><dd>Off to 3 octaves. A third of an octave by default.</dd></div>
+      <div><dt>L/R Link</dt><dd>One shared curve, or each channel corrected on its own.</dd></div>
+      <div><dt>Running</dt><dd>Keeps matching the last 1 to 30 seconds of audio.</dd></div>
+      <div><dt>Low · High</dt><dd>Keep the match inside a band. Drag its handles directly on the display.</dd></div>
+      <div><dt>Phase</dt><dd>Minimum for zero latency, or Linear for flat phase.</dd></div>
+      <div><dt>Output</dt><dd>±24 dB trim after the EQ. Bypassing the EQ bypasses this too.</dd></div>
+      <div><dt>Export IR</dt><dd>Mono or stereo 32-bit WAV impulse response, linear or minimum phase.</dd></div>
+      <div><dt>Automation</dt><dd>Every control is host-automatable.</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════ new in 2.0 ══ -->
+
+<section class="section" id="new">
+  <div class="wrap">
+    <p class="kicker">New in 2.0</p>
+    <h2 class="section-title">What's new in AURA 2.</h2>
+
+    <ul class="news">
+      <li><h3>New interface</h3><p>Cleaner layout, sharper analyser, double-click to reset, and right-click to type a value.</p></li>
+      <li><h3>Running window</h3><p>Track the last 1 to 30 seconds continuously so the match follows changing audio live.</p></li>
+      <li><h3>Import from disk</h3><p>Learn a current or reference spectrum straight from any audio file.</p></li>
+      <li><h3>Stereo 32-bit IR export</h3><p>Render the active curve in linear or minimum phase, mono or stereo, for any loader.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ═════════════════════════════════════════════════════════ download ══ -->
+
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="download-panel">
+      <div class="section-head">
+        <h2 class="section-title">Download AURA 2</h2>
+        <p>Version 2.0.0 · free and open source</p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl">
+          <h3>macOS</h3>
+          <p>VST3 · AU · CLAP · LV2<br>macOS 11 Big Sur or later</p>
+          <a class="btn btn-primary btn-block" href="https://github.com/Celine-audio/AURA/releases/latest">Download</a>
+        </article>
+        <article class="dl">
+          <h3>Windows</h3>
+          <p>VST3 · CLAP · LV2</p>
+          <a class="btn btn-primary btn-block" href="https://github.com/Celine-audio/AURA/releases/latest">Download</a>
+        </article>
+        <article class="dl">
+          <h3>Linux</h3>
+          <p>VST3 · CLAP · LV2</p>
+          <a class="btn btn-primary btn-block" href="https://github.com/Celine-audio/AURA/releases/latest">Download</a>
+        </article>
+      </div>
+
+      <div class="notices">
+        <div class="notice">
+          <h3>Not code-signed yet</h3>
+          <p>macOS and Windows will warn on first run. On a Mac, remove the quarantine flag from each file with:</p>
+          <pre><code>xattr -d com.apple.quarantine &lt;file&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ═══════════════════════════════════════════════════════════ footer ══ -->
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <img src="assets/logo.svg" alt="Céline Audio">
+      <p>
+        Free software under the AGPLv3, built on JUCE. The audio you process and the curves you export are yours.
+        No AI runs inside AURA. Its authors used AI assistants while developing it.
+      </p>
+    </div>
+    <nav class="footer-col" aria-label="Plugins, footer">
+      <h2>Plugins</h2>
+      <ul>
+        <li><a href="index.html">DESIGNER</a></li>
+        <li><a href="aura.html">AURA</a></li>
+        <li><a href="gallery.html">GALLERY</a></li>
+        <li><a href="phonics.html">PHONICS</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/Celine-audio/AURA/releases">Releases</a></li>
+        <li><a href="https://github.com/Celine-audio/AURA/issues">Report a bug</a></li>
+        <li><a href="https://github.com/Celine-audio/AURA/blob/main/COPYING">Licence (AGPLv3)</a></li>
+        <li><a href="https://github.com/Celine-audio/AURA/blob/main/THIRD-PARTY-NOTICES">Credits &amp; third-party notices</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    Provided as-is, with no warranty.
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

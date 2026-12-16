@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>GALLERY 2 — four-slot cabinet loader</title>
+<meta name="description" content="GALLERY 2 loads up to four cabinet impulse responses, aligns them, and blends them from one XY pad. Free and open source. VST3, AU, CLAP and LV2.">
+<meta name="theme-color" content="#0f0f0f">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="GALLERY 2 — four cabinets, one pad">
+<meta property="og:description" content="A cabinet IR loader from Céline Audio. Free and open source.">
+<meta property="og:image" content="https://celine-audio.github.io/CelineWebsite/assets/gallery/interface.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page-gallery">
+
+<a class="skip" href="#main">Skip to content</a>
+
+
+<!-- ═══════════════════════════════════════════════════════════ header ══ -->
+
+<header class="site-header">
+  <div class="wrap header-inner">
+
+    <a class="brand" href="index.html" aria-label="Céline Audio, home">
+      <img src="assets/logo.svg" alt="Céline">
+    </a>
+
+    <nav class="nav" aria-label="Plugins">
+      <a href="index.html">DESIGNER</a>
+      <a href="aura.html">AURA</a>
+      <a href="gallery.html" aria-current="page">GALLERY</a>
+      <a href="phonics.html">PHONICS</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-sm" href="https://github.com/Celine-audio/GALLERY">
+        <svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav-mobile" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Plugins, mobile">
+    <span class="nav-label">Plugins</span>
+    <a href="index.html">DESIGNER</a>
+    <a href="aura.html">AURA</a>
+    <a href="gallery.html" aria-current="page">GALLERY</a>
+    <a href="phonics.html">PHONICS</a>
+    <a class="nav-break" href="#download">Download</a>
+    <a href="https://github.com/Celine-audio/GALLERY">GitHub ↗</a>
+  </nav>
+</header>
+
+
+<main id="main">
+
+<!-- ═════════════════════════════════════════════════════════════ hero ══ -->
+
+<section class="hero">
+  <div class="wrap hero-inner">
+
+    <a class="release" href="#new"><b>v2.0</b> Redesigned interface, routing modes, waveform view, and IR export</a>
+
+    <h1 class="product-title">GALLERY 2</h1>
+
+    <p class="hero-sub">
+      Load, align and blend <em>up to four</em> cabinet impulse responses.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#download">Download for free</a>
+      <a class="btn" href="https://github.com/Celine-audio/GALLERY">View the source</a>
+    </div>
+
+    <p class="formats">VST3 · AU · CLAP · LV2 <span class="sep" aria-hidden="true">|</span> macOS · Windows · Linux</p>
+
+    <figure class="window">
+      <img src="assets/gallery/interface.gif" width="1200" height="571"
+           alt="GALLERY 2 blending four cabinets on the XY pad, adjusting cuts, and aligning IRs in the waveform view.">
+    </figure>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════ blend pad ══ -->
+
+<section class="section" id="blend">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">The blend pad</p>
+      <h2 class="section-title">Move the dot, not four faders.</h2>
+      <p>
+        A cabinet sits at each corner. Wherever the dot goes, the four shares add up to one,
+        so the level stays put while the tone moves.
+      </p>
+      <p>
+        Move towards a corner for more of that cabinet. The others stay at 5 % or more;
+        mute one to remove it.
+      </p>
+      <ul class="shares">
+        <li class="cab-1">Cab 1 · 56 %</li>
+        <li class="cab-2">Cab 2 · 18 %</li>
+        <li class="cab-3">Cab 3 · 18 %</li>
+        <li class="cab-4">Cab 4 · 8 %</li>
+      </ul>
+    </div>
+
+    <figure class="figure pad">
+      <svg viewBox="0 0 360 360" role="img" aria-label="The blend pad with the dot near cabinet 1, giving shares of 56, 18, 18 and 8 percent.">
+        <defs>
+          <radialGradient id="wash1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="340">
+            <stop class="wash-1" offset="0" stop-opacity="0.34"/><stop class="wash-1" offset="1" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="wash2" gradientUnits="userSpaceOnUse" cx="360" cy="0" r="340">
+            <stop class="wash-2" offset="0" stop-opacity="0.28"/><stop class="wash-2" offset="1" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="wash3" gradientUnits="userSpaceOnUse" cx="0" cy="360" r="340">
+            <stop class="wash-3" offset="0" stop-opacity="0.28"/><stop class="wash-3" offset="1" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="wash4" gradientUnits="userSpaceOnUse" cx="360" cy="360" r="340">
+            <stop class="wash-4" offset="0" stop-opacity="0.24"/><stop class="wash-4" offset="1" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect class="pad-floor" width="360" height="360"/>
+        <rect fill="url(#wash1)" width="360" height="360"/>
+        <rect fill="url(#wash2)" width="360" height="360"/>
+        <rect fill="url(#wash3)" width="360" height="360"/>
+        <rect fill="url(#wash4)" width="360" height="360"/>
+        <path class="pad-grid" d="M90 0 V360 M180 0 V360 M270 0 V360 M0 90 H360 M0 180 H360 M0 270 H360"/>
+        <path class="pull cab-1" d="M90 90 L30 30"   stroke-width="7"/>
+        <path class="pull cab-2" d="M90 90 L330 30"  stroke-width="2.5"/>
+        <path class="pull cab-3" d="M90 90 L30 330"  stroke-width="2.5"/>
+        <path class="pull cab-4" d="M90 90 L330 330" stroke-width="1.2"/>
+        <text class="cab-1" x="12"  y="24">01</text>
+        <text class="cab-2" x="348" y="24"  text-anchor="end">02</text>
+        <text class="cab-3" x="12"  y="346">03</text>
+        <text class="cab-4" x="348" y="346" text-anchor="end">04</text>
+        <circle class="dot" cx="90" cy="90" r="11"/>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ strips ══ -->
+
+<section class="section" id="strips">
+  <div class="wrap">
+    <p class="kicker">Strips</p>
+    <h2 class="section-title">One strip per cabinet.</h2>
+
+    <dl class="specs">
+      <div><dt>Load</dt><dd>Drag up to four IRs from the library or desktop. Pick either side of a stereo IR.</dd></div>
+      <div><dt>Routing</dt><dd>Four cabinets in parallel, two parallel chains of two, or all four in series.</dd></div>
+      <div><dt>Align</dt><dd>0 to 6 ms of delay per cabinet, with a zoomed waveform view to line up phase.</dd></div>
+      <div><dt>Low · High cut</dt><dd>20 Hz to 20 kHz, at 6, 12, 18 or 24 dB per octave.</dd></div>
+      <div><dt>Pan · Solo · Ø</dt><dd>Per-cabinet panning, solo, mute, and polarity flip.</dd></div>
+      <div><dt>Resolution</dt><dd>Normal (2048 samples, 43 ms), High (8192 samples, 171 ms), or Ultra (54000 samples, 1.125 s) at 48 kHz.</dd></div>
+      <div><dt>Export IR</dt><dd>Render the active blend with routing, cuts, pan, and alignment as a 24-bit WAV impulse response.</dd></div>
+    </dl>
+
+    <ul class="chips">
+      <li>IR library with subfolder search</li>
+      <li>All four on one spectrum or waveform view</li>
+      <li>Passes audio through when nothing is loaded</li>
+      <li>±12 dB output trim</li>
+      <li>Every control host-automatable</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════ new in 2.0 ══ -->
+
+<section class="section" id="new">
+  <div class="wrap">
+    <p class="kicker">New in 2.0</p>
+    <h2 class="section-title">GALLERY 2: more routing, clearer alignment.</h2>
+
+    <ul class="news">
+      <li><h3>New interface</h3><p>Redesigned around a sharper graph and cleaner strips.</p></li>
+      <li><h3>Parallel and series routing</h3><p>Run four cabinets in parallel, two chains of two, or all four in series.</p></li>
+      <li><h3>Waveform alignment view</h3><p>Inspect impulse peaks side by side to align IRs by hand.</p></li>
+      <li><h3>Stereo IR export</h3><p>Export your blend, routing, cuts, pan, and delays as a single 24-bit WAV.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ═════════════════════════════════════════════════════════ download ══ -->
+
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="download-panel">
+      <div class="section-head">
+        <h2 class="section-title">Download GALLERY 2</h2>
+        <p>Version 2.0.0 · free and open source</p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl">
+          <h3>macOS</h3>
+          <p>VST3 · AU · CLAP · LV2<br>macOS 11 Big Sur or later</p>
+          <a class="btn btn-primary btn-block" href="https://github.com/Celine-audio/GALLERY/releases/latest">Download</a>
+        </article>
+        <article class="dl">
+          <h3>Windows</h3>
+          <p>VST3 · CLAP · LV2</p>
+          <a class="btn btn-primary btn-block" href="https://github.com/Celine-audio/GALLERY/releases/latest">Download</a>
+        </article>
+        <article class="dl">
+          <h3>Linux</h3>
+          <p>VST3 · CLAP · LV2</p>
+          <a class="btn btn-primary btn-block" href="https://github.com/Celine-audio/GALLERY/releases/latest">Download</a>
+        </article>
+      </div>
+
+      <div class="notices">
+        <div class="notice">
+          <h3>Not code-signed yet</h3>
+          <p>macOS and Windows will warn on first run. On a Mac, remove the quarantine flag from each file with:</p>
+          <pre><code>xattr -d com.apple.quarantine &lt;file&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ═══════════════════════════════════════════════════════════ footer ══ -->
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <img src="assets/logo.svg" alt="Céline Audio">
+      <p>
+        Free software under the AGPLv3, built on JUCE. The audio you process and the IRs you load are yours.
+        No AI runs inside GALLERY. Its authors used AI assistants while developing it.
+      </p>
+    </div>
+    <nav class="footer-col" aria-label="Plugins, footer">
+      <h2>Plugins</h2>
+      <ul>
+        <li><a href="index.html">DESIGNER</a></li>
+        <li><a href="aura.html">AURA</a></li>
+        <li><a href="gallery.html">GALLERY</a></li>
+        <li><a href="phonics.html">PHONICS</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/Celine-audio/GALLERY/releases">Releases</a></li>
+        <li><a href="https://github.com/Celine-audio/GALLERY/issues">Report a bug</a></li>
+        <li><a href="https://github.com/Celine-audio/GALLERY/blob/main/COPYING">Licence (AGPLv3)</a></li>
+        <li><a href="https://github.com/Celine-audio/GALLERY/blob/main/THIRD-PARTY-NOTICES">Credits &amp; third-party notices</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    Provided as-is, with no warranty.
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

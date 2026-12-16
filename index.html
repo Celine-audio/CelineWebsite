@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>DESIGNER — a circuit simulator you play through</title>
+<meta name="description" content="DESIGNER is an open-source circuit simulator you play through: draw a schematic, press Rebuild, and it is solved every sample. VST3, AU, CLAP, LV2 and standalone.">
+<meta name="theme-color" content="#0f0f0f">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="DESIGNER — a circuit simulator you play through">
+<meta property="og:description" content="Draw a schematic, press Rebuild, and play through it. Free and open source, from Céline Audio.">
+<meta property="og:image" content="https://celine-audio.github.io/CelineWebsite/assets/diode-clipper.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page-celine">
+
+<a class="skip" href="#main">Skip to content</a>
+
+
+<!-- ═══════════════════════════════════════════════════════════ header ══ -->
+
+<header class="site-header">
+  <div class="wrap header-inner">
+
+    <a class="brand" href="index.html" aria-label="Céline Audio, home">
+      <img src="assets/logo.svg" alt="Céline">
+    </a>
+
+    <nav class="nav" aria-label="Plugins">
+      <a href="index.html" aria-current="page">DESIGNER</a>
+      <a href="aura.html">AURA</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="phonics.html">PHONICS</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-sm" href="https://github.com/Celine-audio/Celine">
+        <svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav-mobile" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Plugins, mobile">
+    <span class="nav-label">Plugins</span>
+    <a href="index.html" aria-current="page">DESIGNER</a>
+    <a href="aura.html">AURA</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="phonics.html">PHONICS</a>
+    <a class="nav-break" href="#download">Download</a>
+    <a href="https://github.com/Celine-audio/Celine">GitHub ↗</a>
+  </nav>
+</header>
+
+
+<main id="main">
+
+<!-- ═════════════════════════════════════════════════════════════ hero ══ -->
+
+<section class="hero">
+  <div class="wrap hero-inner">
+
+    <a class="release" href="#new"><b>v1.5</b> KiCad export, faster engine, and new scope traces</a>
+
+    <h1 class="product-title"><img class="product-mark is-designer" src="assets/designer.svg" alt="DESIGNER"></h1>
+
+    <p class="hero-sub">
+      <em>SPICE-grade</em> audio engine, in real time.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#download">Download for free</a>
+      <a class="btn" href="https://github.com/Celine-audio/Celine">View the source</a>
+    </div>
+
+    <p class="formats">VST3 · AU · CLAP · LV2 · Standalone <span class="sep" aria-hidden="true">|</span> macOS · Windows · Linux</p>
+
+    <!-- The plugin itself, with the signal drawn moving along its wires. -->
+    <figure class="window">
+      <div class="live-shot">
+        <img src="assets/diode-clipper.png" width="1407" height="869"
+             alt="DESIGNER's editor with a diode clipper on the sheet: the input through a 10k resistor into two 1N4148 diodes to ground, then a 100k Volume pot to the output. Its knob sits between Input and Output in the strip along the bottom.">
+
+        <!--  The signal, dashed and moving, laid over the screenshot's own wires.
+              Coordinates are the screenshot's pixels (the viewBox is its size),
+              traced from the purple wire runs in the image, so the overlay
+              scales with it. Every path runs in the direction the signal
+              travels, because that is the direction the dashes march in.
+              A new screenshot needs these traced again. -->
+        <svg class="wire-flow" viewBox="0 0 1407 869" aria-hidden="true">
+          <path d="M312 352 H395"/>
+          <path d="M485 352 H831.5"/>
+          <path d="M570.5 352 V437"/>
+          <path d="M657.5 352 V437"/>
+          <path d="M573 525.5 H614"/>
+          <path d="M655 525.5 H614"/>
+          <path d="M614 525.5 V567"/>
+          <path d="M831.5 352 V437"/>
+          <path d="M896 482.5 H960"/>
+        </svg>
+      </div>
+    </figure>
+
+  </div>
+</section>
+
+
+<!-- ═════════════════════════════════════════════════════ how it works ══ -->
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="how">
+      <div>
+        <p class="kicker">How it works</p>
+        <h2 class="section-title">Draw it, then play it.</h2>
+      </div>
+
+      <dl class="specs">
+        <div><dt>Draw</dt><dd>Place parts from the palette and wire them on the sheet. Every part has a shortcut key.</dd></div>
+        <div><dt>Rebuild</dt><dd>The engine turns the sheet into equations and solves them live. No curve fitting: your circuit is solved as you drew it.</dd></div>
+        <div><dt>Play</dt><dd>Your pots and switches appear as controls along the bottom: automatable, and no rebuild needed.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════ new in 1.5 ══ -->
+
+<section class="section" id="new">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">New in 1.5</p>
+        <h2 class="section-title">Faster to solve, easier to build with.</h2>
+      </div>
+      <p>
+        A faster nonlinear solver, direct KiCad export, redesigned scopes and probes,
+        and smoother CAD-style navigation.
+      </p>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Speed</dt><dd>15–40 % faster solving across pedals and full valve amps, with no loss of accuracy.</dd></div>
+      <div><dt>KiCad</dt><dd>Export any schematic as a KiCad project with symbols, wiring, and footprints.</dd></div>
+      <div><dt>Probes</dt><dd>Single-ended probes and an overhauled trace window with AC coupling and triggering.</dd></div>
+      <div><dt>Controls</dt><dd>Floating right-click action bar, middle-click pan and duplicate, zoom strip, and multitouch support.</dd></div>
+      <div><dt>Files</dt><dd>Double-click .celsch circuits to open them in DESIGNER on macOS and Windows, with macOS Quick Look previews.</dd></div>
+      <div><dt>Transport</dt><dd>Space now starts and stops your DAW.</dd></div>
+      <div><dt>FastMath</dt><dd>Each instance keeps its own FastMath setting.</dd></div>
+      <div><dt>Real-time</dt><dd>Smoother gain changes and protection against bad input.</dd></div>
+      <div><dt>Cabinet IR</dt><dd>Undo for cabinet IR changes. Your DAW gets the correct tail length.</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════ parts ══ -->
+
+<section class="section" id="parts">
+  <div class="wrap">
+    <p class="kicker">Parts</p>
+    <h2 class="section-title">Enough to build pedals, preamps and power amps.</h2>
+
+    <ul class="parts">
+      <li><span class="sym"><img src="assets/components/resistor.svg" alt=""></span>Resistor</li>
+      <li><span class="sym"><img src="assets/components/capacitor.svg" alt=""></span>Capacitor</li>
+      <li><span class="sym"><img src="assets/components/inductor.svg" alt=""></span>Inductor</li>
+      <li><span class="sym"><img src="assets/components/transformer.svg" alt=""></span>Transformer</li>
+      <li><span class="sym"><img src="assets/components/potentiometer.svg" alt=""></span>Potentiometer</li>
+      <li><span class="sym"><img src="assets/components/diode.svg" alt=""></span>Diode</li>
+      <li><span class="sym"><img src="assets/components/transistor-npn.svg" alt=""></span>BJT</li>
+      <li><span class="sym"><img src="assets/components/jfet-n.svg" alt=""></span>JFET</li>
+      <li><span class="sym"><img src="assets/components/mosfet-n.svg" alt=""></span>MOSFET</li>
+      <li><span class="sym"><img src="assets/components/opamp.svg" alt=""></span>Op-amp</li>
+      <li><span class="sym"><img src="assets/components/triode.svg" alt=""></span>Triode</li>
+      <li><span class="sym"><img src="assets/components/pentode.svg" alt=""></span>Pentode</li>
+    </ul>
+
+    <ul class="chips">
+      <li>2× to 16× oversampling</li>
+      <li>Play an audio file through the circuit</li>
+      <li>Linked pots and switches</li>
+      <li><code>.celsch</code> preset library</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ═════════════════════════════════════════════════════════ download ══ -->
+
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="download-panel">
+      <div class="section-head">
+        <h2 class="section-title">Download DESIGNER</h2>
+        <p>Version 1.5.0 · free and open source</p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl">
+          <h3>macOS</h3>
+          <p>VST3 · AU · CLAP · LV2 · Standalone<br>macOS 11 Big Sur or later</p>
+          <a class="btn btn-primary btn-block" href="https://github.com/Celine-audio/Celine/releases/latest">Download</a>
+        </article>
+        <article class="dl">
+          <h3>Windows</h3>
+          <p>VST3 · CLAP · LV2 · Standalone<br>Standalone supports ASIO</p>
+          <a class="btn btn-primary btn-block" href="https://github.com/Celine-audio/Celine/releases/latest">Download</a>
+        </article>
+        <article class="dl">
+          <h3>Linux</h3>
+          <p>VST3 · CLAP · LV2 · Standalone</p>
+          <a class="btn btn-primary btn-block" href="https://github.com/Celine-audio/Celine/releases/latest">Download</a>
+        </article>
+      </div>
+
+      <div class="notices">
+        <div class="notice">
+          <h3>Not code-signed yet</h3>
+          <p>macOS and Windows will warn on first run. On a Mac, remove the quarantine flag from each file with:</p>
+          <pre><code>xattr -d com.apple.quarantine &lt;file&gt;</code></pre>
+        </div>
+        <div class="notice is-loud">
+          <h3>Turn your monitors down first</h3>
+          <p>One wrong component value can make the output very loud, and nothing limits it. Protect your ears and your gear while you build.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ═══════════════════════════════════════════════════════════ footer ══ -->
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <img src="assets/logo.svg" alt="Céline Audio">
+      <p>
+        Free software under the AGPLv3, built on JUCE. What you make with it is yours.
+        No AI runs inside DESIGNER. Its authors used AI assistants while developing it.
+      </p>
+    </div>
+    <nav class="footer-col" aria-label="Plugins, footer">
+      <h2>Plugins</h2>
+      <ul>
+        <li><a href="index.html">DESIGNER</a></li>
+        <li><a href="aura.html">AURA</a></li>
+        <li><a href="gallery.html">GALLERY</a></li>
+        <li><a href="phonics.html">PHONICS</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/Celine-audio/Celine/releases">Releases</a></li>
+        <li><a href="https://github.com/Celine-audio/Celine/issues">Report a bug</a></li>
+        <li><a href="https://github.com/Celine-audio/CelineEngine/blob/main/LIMITATIONS.md">Known limitations</a></li>
+        <li><a href="https://github.com/Celine-audio/Celine/blob/main/COPYING">Licence (AGPLv3)</a></li>
+        <li><a href="https://github.com/Celine-audio/Celine/blob/main/THIRD-PARTY-NOTICES">Credits &amp; third-party notices</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    Provided as-is, with no warranty. VST and ASIO are trademarks of Steinberg Media Technologies GmbH.
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
