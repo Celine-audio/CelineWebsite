@@ -217,22 +217,35 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 /* The panel: LEAN's page, sitting a margin in from the window's edges. */
 .section > .wrap,
 .hero > .wrap {
+  position: relative;
   width: min(var(--wrap) - 2 * var(--outer), 100% - 2 * var(--outer));
   padding: var(--panel-pad);
   background: var(--ph-page);
+  border: 1px solid var(--ph-rule);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ph-ink) 5%, transparent),
+    0 12px 32px color-mix(in srgb, var(--ph-window) 55%, transparent);
 }
 
 /* A panel's title, as a plugin writes SPECTRUM or LIBRARY. */
 .kicker {
+  display: inline-flex; align-items: center; gap: 0.6rem;
   color: var(--link);
-  font-size: 0.875rem; font-weight: 800;
+  font-size: 0.8125rem; font-weight: 800;
   letter-spacing: var(--track-title); text-transform: uppercase;
+}
+.kicker::before {
+  content: "";
+  width: 10px; height: 2px;
+  background: var(--accent);
+  flex: 0 0 auto;
 }
 
 .section-title {
   margin: 0.75rem 0 1.75rem;
   font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 /* A heading and its paragraph side by side, the paragraph at the baseline. */
@@ -252,16 +265,23 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
    mark, a hairline, and then the names. */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: var(--ph-window);
-  border-bottom: 1px solid var(--ph-control);
+  background: color-mix(in srgb, var(--ph-window) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ph-rule);
 }
 
 .header-inner {
   display: flex; align-items: center; gap: 1.1rem;
-  min-height: 56px;
+  min-height: 58px;
 }
 
-.brand { display: flex; flex: 0 0 auto; }
+.brand {
+  display: flex; flex: 0 0 auto;
+  opacity: 0.94;
+  transition: opacity 0.15s ease;
+}
+.brand:hover { opacity: 1; }
 .brand img { width: 96px; }
 
 /* Only the products, so the header reads the same on every page. They are a
@@ -269,7 +289,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
    label grey. */
 .nav {
   display: flex; gap: 0.25rem; margin-right: auto;
-  padding-left: 0.75rem;
+  padding-left: 0.85rem;
   border-left: 1px solid var(--ph-track);
 }
 .nav a {
@@ -277,10 +297,15 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
   font-size: 0.75rem; font-weight: 700;
   letter-spacing: var(--track-label); text-transform: uppercase;
   text-decoration: none;
-  padding: 0.3rem 0.65rem;
+  padding: 0.35rem 0.7rem;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 .nav a:hover { color: var(--ph-ink); background: var(--ph-control); }
-.nav a[aria-current="page"] { background: var(--accent-fill); color: var(--on-accent); }
+.nav a[aria-current="page"] {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--on-accent) 22%, transparent);
+}
 
 .header-actions { display: flex; gap: var(--gutter); flex: 0 0 auto; }
 
@@ -337,7 +362,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   min-height: 44px;
   padding: 0 1.5rem;
-  border: 0;
+  border: 1px solid var(--ph-rule);
   background: var(--ph-control);
   color: var(--ph-dim);
   font: inherit;
@@ -345,15 +370,31 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
   letter-spacing: var(--track-button); text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
 .btn:hover {
   background: var(--ph-track); color: var(--ph-ink);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 18%, transparent);
 }
-.btn-primary { background: var(--accent-fill); color: var(--on-accent); }
-.btn-primary:hover { background: var(--accent-fill); color: var(--on-accent); box-shadow: inset 0 0 0 2px var(--link); }
-.btn:active { background: var(--accent-fill); color: var(--on-accent); }
+.btn-primary {
+  background: var(--accent-fill);
+  border-color: color-mix(in srgb, var(--link) 35%, var(--accent-fill));
+  color: var(--on-accent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--on-accent) 22%, transparent);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--link);
+  color: var(--on-accent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--on-accent) 28%, transparent),
+    0 0 22px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.btn:active {
+  background: var(--accent-fill); color: var(--on-accent);
+  transform: translateY(1px);
+}
 
 .btn-sm { min-height: 36px; padding: 0 0.9rem; font-size: 0.6875rem; }
 .btn-block { width: 100%; }
@@ -361,27 +402,47 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 /* The version tag above each hero, linking to what is new in it. */
 .release {
   display: inline-flex; align-items: center; gap: 0.7rem;
-  padding: 0.25rem 0.85rem 0.25rem 0.25rem;
-  background: var(--ph-control);
-  border: 1px solid var(--ph-control);
+  padding: 0.25rem 0.95rem 0.25rem 0.25rem;
+  background: color-mix(in srgb, var(--ph-control) 85%, var(--ph-window));
+  border: 1px solid var(--ph-rule);
   color: var(--ph-dim);
   font-size: 0.8125rem;
   text-align: left;
   text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
-.release:hover { color: var(--ph-ink); border-color: var(--accent); }
+.release:hover {
+  color: var(--ph-ink);
+  border-color: var(--accent);
+  background: var(--ph-control);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 20%, transparent);
+}
 .release b {
-  padding: 0.1rem 0.55rem;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.15rem 0.55rem;
   background: var(--accent-fill);
   color: var(--on-accent);
   font-family: var(--mono); font-weight: 500; font-size: 0.75rem;
 }
+.release b::before {
+  content: "";
+  width: 5px; height: 5px;
+  background: var(--on-accent);
+  opacity: 0.9;
+}
 
-.chips { display: flex; flex-wrap: wrap; gap: var(--gutter); margin-top: var(--gutter); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--gutter); margin-top: 1.25rem; }
 .chips li {
-  padding: 0.45rem 0.85rem;
-  background: var(--ph-control);
+  padding: 0.45rem 0.9rem;
+  background: var(--ph-well);
+  border: 1px solid var(--ph-rule);
+  color: var(--ph-dim);
   font-size: 0.8125rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.chips li:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--ph-rule));
+  color: var(--ph-ink);
 }
 
 
@@ -389,11 +450,18 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 
 .hero { padding-top: var(--outer); }
 
+.hero > .wrap {
+  background:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 65%, transparent) 50%, transparent) top / 100% 2px no-repeat,
+    radial-gradient(72% 38% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%),
+    var(--ph-page);
+}
+
 .hero-inner {
   display: flex; flex-direction: column; align-items: center;
   text-align: center;
 }
-.hero > .hero-inner { padding-top: clamp(2.5rem, 6vw, 4rem); }
+.hero > .hero-inner { padding-top: clamp(2.5rem, 6vw, 4.25rem); }
 
 /* The product's name, set as a plugin's masthead sets it. The extra padding
    balances the space letter-spacing leaves after the last capital. */
@@ -410,6 +478,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 .product-mark {
   --x-height: clamp(20px, 3vw, 30px);
   width: calc(var(--x-height) * var(--mark-ratio));
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent) 20%, transparent));
 }
 .product-mark.is-designer { --mark-ratio: 12.41; }   /* 66 / 5.32 */
 
@@ -440,9 +509,12 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 /* The screenshot carries its own masthead, so it needs no frame but a rule. */
 .window {
   width: 100%;
-  margin-top: clamp(2rem, 5vw, 3rem);
+  margin-top: clamp(2rem, 5vw, 3.25rem);
   background: var(--ph-window);
-  border: 1px solid var(--ph-rule);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--ph-rule));
+  box-shadow:
+    0 24px 60px color-mix(in srgb, var(--ph-window) 82%, transparent),
+    0 0 40px color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .window img { width: 100%; }
@@ -454,6 +526,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   pointer-events: none;
+  filter: drop-shadow(0 0 4px var(--accent));
 }
 
 /* Sits exactly on top of the purple wire, so the wire stays a wire and the
@@ -500,8 +573,18 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gutter);
 }
-.news li { padding: 1.25rem; background: var(--ph-tile); }
-.news h3 { margin-bottom: 0.4rem; font-size: 0.9375rem; font-weight: 700; }
+.news li {
+  padding: 1.35rem 1.25rem;
+  background: var(--ph-tile);
+  border: 1px solid var(--ph-rule);
+  border-top: 2px solid var(--ph-fill);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.news li:hover {
+  border-top-color: var(--accent);
+  background: color-mix(in srgb, var(--ph-tile) 85%, var(--ph-control));
+}
+.news h3 { margin-bottom: 0.45rem; font-size: 0.9375rem; font-weight: 700; }
 .news p { font-size: 0.875rem; }
 
 
@@ -513,13 +596,23 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
   gap: var(--gutter);
 }
 .parts li {
-  padding: 1.1rem 0.5rem 0.85rem;
+  padding: 1.15rem 0.5rem 0.9rem;
   background: var(--ph-tile);
+  border: 1px solid var(--ph-rule);
+  color: var(--ph-dim);
   text-align: center;
   font-size: 0.6875rem; font-weight: 700;
   letter-spacing: var(--track-label); text-transform: uppercase;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
-.parts li:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.parts li:hover {
+  border-color: var(--accent);
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%),
+    var(--ph-tile);
+  color: var(--ph-ink);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--link) 25%, transparent);
+}
 /* The symbols are drawn black for the plugin's light palette; inverted, they
    sit on the dark cell the way the editor draws them. Each file is a 120-unit
    square with the part drawn around its centre, none reaching past 40 units
@@ -528,7 +621,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 .parts .sym {
   display: block;
   width: 64px; height: 64px;
-  margin: 0 auto 0.5rem;
+  margin: 0 auto 0.55rem;
   overflow: hidden;
 }
 .parts img {
@@ -536,7 +629,12 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
   max-width: none;
   margin: calc(64px * (1 - 120 / 84) / 2);
   filter: invert(1);
-  opacity: 0.85;
+  opacity: 0.82;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.parts li:hover img {
+  opacity: 1;
+  transform: scale(1.06);
 }
 
 
@@ -552,8 +650,14 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
   display: grid;
   grid-template-columns: var(--spec-key, 8.5rem) minmax(0, 1fr);
   gap: 1rem;
-  padding-block: 0.9rem;
+  padding: 0.95rem 0.5rem;
+  margin-inline: -0.5rem;
   border-top: 1px solid var(--ph-rule);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.specs > div:hover {
+  background: color-mix(in srgb, var(--ph-tile) 55%, transparent);
+  border-top-color: color-mix(in srgb, var(--accent) 45%, var(--ph-rule));
 }
 .specs dt {
   padding-top: 0.3em;
@@ -569,6 +673,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 .figure {
   padding: 1.25rem 1.25rem 1rem;
   background: var(--ph-well);
+  border: 1px solid var(--ph-rule);
+  box-shadow: inset 0 2px 12px color-mix(in srgb, var(--ph-window) 60%, transparent);
 }
 .figure text { fill: var(--label-text); font-family: var(--mono); font-size: 11px; }
 .plot-grid { stroke: var(--ph-rule); fill: none; }
@@ -578,8 +684,11 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 .c-reference  { stroke: var(--reference); --swatch: var(--reference); }
 .c-correction { stroke: var(--accent);    --swatch: var(--accent); }
 .curve.c-current,
-.curve.c-reference  { stroke-opacity: 0.65; }
-.curve.c-correction { stroke-width: 3; }
+.curve.c-reference  { stroke-opacity: 0.7; }
+.curve.c-correction {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+}
 .curve-area { fill: var(--accent); fill-opacity: 0.18; }
 
 .legend {
@@ -625,7 +734,17 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 .pad .cab-4 { stroke: var(--cab-4); --swatch: var(--cab-4); }
 .pad text[class] { fill: var(--swatch); stroke: none; }
 .pad .pull { fill: none; opacity: 0.85; }
-.pad .dot { fill: var(--ph-well); stroke: var(--ph-ink); stroke-width: 3.5; }
+.pad .dot {
+  fill: var(--ph-well);
+  stroke: var(--ph-ink);
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ph-window) 85%, transparent));
+}
+.pad.is-interactive svg {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
 
 /* The cabinets as the strips list them: a bar of colour, then the name. */
 .shares {
@@ -639,8 +758,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 }
 .shares li {
   display: flex; align-items: center; gap: 0.75rem;
-  padding: 0.4rem 0.75rem 0.4rem 0;
+  padding: 0.45rem 0.75rem 0.45rem 0;
   background: var(--ph-tile);
+  border: 1px solid var(--ph-rule);
 }
 .shares li::before {
   content: ""; align-self: stretch; width: 4px;
@@ -674,8 +794,15 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 }
 .dl {
   display: flex; flex-direction: column; gap: 0.6rem;
-  padding: 1.25rem;
+  padding: 1.35rem 1.25rem 1.25rem;
   background: var(--ph-tile);
+  border: 1px solid var(--ph-rule);
+  border-top: 2px solid var(--ph-fill);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.dl:hover {
+  border-top-color: var(--accent);
+  background: color-mix(in srgb, var(--ph-tile) 85%, var(--ph-control));
 }
 .dl h3 {
   font-size: 0.875rem;
@@ -693,7 +820,13 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 .notice {
   padding: 1.25rem;
   background: var(--ph-well);
+  border: 1px solid var(--ph-rule);
+  border-left: 2px solid var(--ph-fill);
   font-size: 0.8125rem;
+}
+.notice.is-loud {
+  border-left-color: var(--danger-text);
+  background: color-mix(in srgb, var(--danger-text) 4%, var(--ph-well));
 }
 .notice h3 {
   margin-bottom: 0.5rem;
@@ -702,10 +835,35 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ph-ink); }
 }
 .notice.is-loud h3 { color: var(--danger-text); }
 .notice pre {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
   margin: 0.75rem 0 0;
   padding: 0.6rem 0.75rem;
   overflow-x: auto;
   background: var(--ph-control);
+  border: 1px solid var(--ph-rule);
+}
+.copy-btn {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--ph-rule);
+  background: var(--ph-tile);
+  color: var(--ph-dim);
+  font-family: var(--mono);
+  font-size: 0.6875rem; font-weight: 500;
+  letter-spacing: var(--track-button); text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.copy-btn:hover {
+  background: var(--ph-track);
+  color: var(--ph-ink);
+  border-color: var(--accent);
+}
+.copy-btn.is-copied {
+  background: var(--accent-fill);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 
